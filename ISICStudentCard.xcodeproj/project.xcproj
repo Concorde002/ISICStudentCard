@@ -1,0 +1,57 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "files": [
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/ISICStudentCard.app", "id": "FB4E06A530CA11AD00B22D32", "type": "wrapper.application", "index": false },
+      ],
+    },
+    { "kind": "folder", "path": "Sources", "target-membership": [ "ISICStudentCard" ] },
+    { "path": "Assets.xcassets", "type": "folder.assetcatalog", "target-membership": [ "ISICStudentCard/resources" ] },
+  ],
+  "targets": [
+    {
+      "name": "ISICStudentCard",
+      "id": "FB4E06A430CA11AD00B22D32",
+      "product": "Products/ISICStudentCard.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "resources",
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_STYLE": "Automatic",
+        "ENABLE_PREVIEWS": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_CFBundleDisplayName": "ISIC Student Card",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "INFOPLIST_KEY_UIRequiresFullScreen": "YES",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.sttom.isic",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "TARGETED_DEVICE_FAMILY": "1",
+      },
+    },
+  ],
+  "build-settings": {
+    "IPHONEOS_DEPLOYMENT_TARGET": "16.0",
+    "SWIFT_VERSION": "5.0",
+  },
+}
