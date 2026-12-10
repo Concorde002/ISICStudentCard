@@ -85,7 +85,7 @@ struct HomeView: View {
     private var popularSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Popular in Prague")
+                Text("Popular in Warsaw")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(IsicTheme.textPrimary)
                 Spacer()

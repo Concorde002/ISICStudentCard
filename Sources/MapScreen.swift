@@ -13,23 +13,23 @@ struct MapPin: Identifiable {
     var selected: Bool = false
 }
 
-enum PraguePins {
+enum WarsawPins {
     static let purple = UIColor(red: 0.45, green: 0.32, blue: 0.85, alpha: 1)
     static let teal = UIColor(red: 0.271, green: 0.702, blue: 0.651, alpha: 1)
     static let all: [MapPin] = [
-        MapPin(coordinate: .init(latitude: 50.0875, longitude: 14.4210),
+        MapPin(coordinate: .init(latitude: 52.2277, longitude: 21.0132),
                color: purple, symbol: "graduationcap.fill", selected: true),
-        MapPin(coordinate: .init(latitude: 50.0932, longitude: 14.4168),
+        MapPin(coordinate: .init(latitude: 52.2334, longitude: 21.0090),
                color: purple, symbol: "graduationcap.fill"),
-        MapPin(coordinate: .init(latitude: 50.0901, longitude: 14.4295),
+        MapPin(coordinate: .init(latitude: 52.2303, longitude: 21.0217),
                color: .systemRed, symbol: "theatermasks.fill"),
-        MapPin(coordinate: .init(latitude: 50.0842, longitude: 14.4250),
+        MapPin(coordinate: .init(latitude: 52.2244, longitude: 21.0172),
                color: .systemOrange, symbol: "figure.run"),
-        MapPin(coordinate: .init(latitude: 50.0915, longitude: 14.4090),
+        MapPin(coordinate: .init(latitude: 52.2317, longitude: 21.0012),
                color: .systemGreen, symbol: "building.columns.fill"),
-        MapPin(coordinate: .init(latitude: 50.0828, longitude: 14.4180),
+        MapPin(coordinate: .init(latitude: 52.2230, longitude: 21.0102),
                color: purple, symbol: "bed.double.fill"),
-        MapPin(coordinate: .init(latitude: 50.0889, longitude: 14.4120),
+        MapPin(coordinate: .init(latitude: 52.2291, longitude: 21.0042),
                color: teal, symbol: nil, isCluster: true, clusterCount: 3)
     ]
 }
@@ -125,12 +125,12 @@ final class SymbolPinView: MKAnnotationView {
 
 // MARK: - Map view wrapper
 
-final class PragueMapCoordinator: NSObject, MKMapViewDelegate {
+final class WarsawMapCoordinator: NSObject, MKMapViewDelegate {
     let map: MKMapView
 
     override init() {
         let region = MKCoordinateRegion(
-            center: .init(latitude: 50.0895, longitude: 14.4200),
+            center: .init(latitude: 52.2297, longitude: 21.0122),
             span: .init(latitudeDelta: 0.022, longitudeDelta: 0.028)
         )
         let mapView = MKMapView(frame: .zero)
@@ -142,7 +142,7 @@ final class PragueMapCoordinator: NSObject, MKMapViewDelegate {
         super.init()
         mapView.delegate = self
 
-        for pin in PraguePins.all {
+        for pin in WarsawPins.all {
             mapView.addAnnotation(SymbolPinAnnotation(pin: pin))
         }
     }
@@ -161,9 +161,9 @@ final class PragueMapCoordinator: NSObject, MKMapViewDelegate {
     }
 }
 
-struct PragueMapView: UIViewRepresentable {
-    func makeCoordinator() -> PragueMapCoordinator {
-        PragueMapCoordinator()
+struct WarsawMapView: UIViewRepresentable {
+    func makeCoordinator() -> WarsawMapCoordinator {
+        WarsawMapCoordinator()
     }
 
     func makeUIView(context: Context) -> MKMapView {
@@ -180,7 +180,7 @@ struct MapScreen: View {
 
     var body: some View {
         ZStack {
-            PragueMapView()
+            WarsawMapView()
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -208,7 +208,7 @@ struct MapScreen: View {
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 13))
-                Text("Search discounts in Prague")
+                Text("Search discounts in Warsaw")
                     .font(.system(size: 13))
             }
             .foregroundStyle(IsicTheme.textSecondary)
@@ -233,13 +233,13 @@ struct MapScreen: View {
             HStack(spacing: 12) {
                 OfferThumb(offer: SampleData.offers[0])
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Dobrovsky Books")
+                    Text("Empik")
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(IsicTheme.textPrimary)
-                    Text("OC Billa labut'")
+                    Text("Empik Złote Tarasy")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(IsicTheme.textSecondary)
-                    Text("Na Poříčí 1068/23, Prague, Czechia")
+                    Text("Wiślana 8, Warsaw, Poland")
                         .font(.system(size: 12))
                         .foregroundStyle(IsicTheme.textSecondary)
                 }

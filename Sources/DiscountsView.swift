@@ -47,7 +47,7 @@ struct DiscountsView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(IsicTheme.textSecondary)
-                    Text("All discounts • Prague")
+                    Text("All discounts • Warsaw")
                         .foregroundStyle(query.isEmpty ? IsicTheme.textSecondary : IsicTheme.textPrimary)
                     if !query.isEmpty {
                         Spacer()

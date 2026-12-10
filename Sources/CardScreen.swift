@@ -4,6 +4,8 @@ import SwiftUI
 /// card, and swipeable pages.
 struct CardScreen: View {
     @State private var page = 0
+    /// Motion source that drives the tilt-reactive watermarks.
+    @StateObject private var tilt = TiltModel()
 
     var body: some View {
         VStack(spacing: 16) {
@@ -31,9 +33,9 @@ struct CardScreen: View {
 
             // Swipeable card pages.
             TabView(selection: $page) {
-                CardFrontView()
+                CardFrontView(tilt: tilt)
                     .tag(0)
-                CardBackView()
+                CardBackView(tilt: tilt)
                     .tag(1)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -59,12 +61,16 @@ struct CardScreen: View {
         .padding(.top, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(IsicTheme.screen)
+        .onAppear { tilt.start() }
+        .onDisappear { tilt.stop() }
     }
 }
 
 // MARK: - Card front
 
 struct CardFrontView: View {
+    @ObservedObject var tilt: TiltModel
+
     private let cardNumber = "S 123 456 789 012 X"
 
     var body: some View {
@@ -99,10 +105,10 @@ struct CardFrontView: View {
                 .overlay(Circle().stroke(.white.opacity(0.7), lineWidth: 2))
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("John Smith")
+                    Text("Stanisław Tomaszewski")
                         .font(.system(size: 20, weight: .bold))
                         .foregroundStyle(.white)
-                    Text("International University")
+                    Text("Warsaw School of Economics")
                         .font(.system(size: 13))
                         .foregroundStyle(.white.opacity(0.85))
 
@@ -144,7 +150,7 @@ struct CardFrontView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(.white)
-                    if let qr = QRGenerator.image(for: "ISIC:S123456789012X:JOHN SMITH:12/2027", scale: 4) {
+                    if let qr = QRGenerator.image(for: "ISIC:S123456789012X:STANISLAW TOMASZEWSKI:12/2027", scale: 4) {
                         qr
                             .interpolation(.none)
                             .frame(width: 52, height: 52)
@@ -156,12 +162,15 @@ struct CardFrontView: View {
         .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(LinearGradient(
-                    colors: [IsicTheme.teal, IsicTheme.tealDark],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ))
+            ZStack {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(LinearGradient(
+                        colors: [IsicTheme.teal, IsicTheme.tealDark],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ))
+                WatermarkField(tilt: tilt)
+            }
         )
         .padding(.horizontal, 2)
     }
@@ -170,6 +179,8 @@ struct CardFrontView: View {
 // MARK: - Card back
 
 struct CardBackView: View {
+    @ObservedObject var tilt: TiltModel
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             IsicLogo(size: 34)
@@ -185,9 +196,9 @@ struct CardBackView: View {
                 .foregroundStyle(.white)
 
             VStack(spacing: 8) {
-                backRow("Cardholder", "John Smith")
-                backRow("University", "International University")
-                backRow("Country", "Czech Republic")
+                backRow("Cardholder", "Stanisław Tomaszewski")
+                backRow("University", "Warsaw School of Economics")
+                backRow("Country", "Poland")
                 backRow("Card number", "S 123 456 789 012 X")
                 backRow("Valid until", "12/2027")
                 backRow("Born", "01. 1. 2008")
@@ -208,12 +219,15 @@ struct CardBackView: View {
         .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(LinearGradient(
-                    colors: [IsicTheme.tealDark, IsicTheme.tealDeep],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ))
+            ZStack {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(LinearGradient(
+                        colors: [IsicTheme.tealDark, IsicTheme.tealDeep],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ))
+                WatermarkField(tilt: tilt, subtle: true)
+            }
         )
         .padding(.horizontal, 2)
     }
@@ -228,5 +242,80 @@ struct CardBackView: View {
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.white)
         }
+    }
+}
+
+// MARK: - Tilt-reactive watermark
+
+/// A single soft circular "ISIC" medallion. Its colour drifts as the device is
+/// tilted, giving the card its holographic, motion-reactive watermark.
+struct ISICMedallion: View {
+    @ObservedObject var tilt: TiltModel
+    let baseHue: Double
+    let size: CGFloat
+    var rotation: Double = 0
+    var mirrored: Bool = false
+    var opacity: Double = 0.30
+
+    /// Base hue rotated by the current tilt so colours visibly shift.
+    private var hue: Double {
+        let shift = tilt.roll * 0.22 + tilt.pitch * 0.10
+        var h = (baseHue + shift).truncatingRemainder(dividingBy: 1.0)
+        if h < 0 { h += 1.0 }
+        return h
+    }
+
+    private var color: Color {
+        Color(hue: hue, saturation: 0.55, brightness: 1.0)
+    }
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(color.opacity(opacity))
+            Circle()
+                .strokeBorder(color.opacity(opacity + 0.15), lineWidth: max(1, size * 0.028))
+                .padding(size * 0.10)
+            Text("ISIC")
+                .font(.system(size: size * 0.30, weight: .heavy))
+                .tracking(1.5)
+                .foregroundStyle(color.opacity(opacity + 0.22))
+                .scaleEffect(x: mirrored ? -1 : 1)
+        }
+        .frame(width: size, height: size)
+        .rotationEffect(.degrees(rotation))
+    }
+}
+
+/// The scattered field of medallions behind the card content. Each medallion
+/// re-colours as the phone is tilted (driven by `TiltModel`).
+struct WatermarkField: View {
+    @ObservedObject var tilt: TiltModel
+    var subtle: Bool = false
+
+    private var opacity: Double { subtle ? 0.20 : 0.30 }
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack {
+                medallion(0.55, 120, CGPoint(x: w * 0.24, y: h * 0.15))
+                medallion(0.90, 128, CGPoint(x: w * 0.82, y: h * 0.19), rotation: 16, mirrored: true)
+                medallion(0.47, 84,  CGPoint(x: w * 0.03, y: h * 0.42))
+                medallion(0.93, 150, CGPoint(x: w * 0.99, y: h * 0.48), rotation: -12)
+                medallion(0.50, 112, CGPoint(x: w * 0.20, y: h * 0.70), rotation: 8)
+                medallion(0.46, 120, CGPoint(x: w * 0.86, y: h * 0.74), rotation: 24, mirrored: true)
+                medallion(0.52, 100, CGPoint(x: w * 0.47, y: h * 0.90))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func medallion(_ hue: Double, _ size: CGFloat, _ at: CGPoint,
+                           rotation: Double = 0, mirrored: Bool = false) -> some View {
+        ISICMedallion(tilt: tilt, baseHue: hue, size: size,
+                      rotation: rotation, mirrored: mirrored, opacity: opacity)
+            .position(at)
     }
 }

@@ -15,15 +15,15 @@ enum VoucherData {
     static let all: [Voucher] = [
         Voucher(
             store: "McDonald's",
-            title: "2x Cheeseburger + small drink for 65 CZK",
-            code: "ISIC-MCD-65",
+            title: "2x Cheeseburger + small drink for 15 PLN",
+            code: "ISIC-MCD-15",
             validUntil: "31. 12. 2026",
             symbol: "takeoutbag.and.cup.and.straw.fill",
             colors: [Color(red: 0.86, green: 0.30, blue: 0.13), Color(red: 0.62, green: 0.16, blue: 0.08)],
             active: true
         ),
         Voucher(
-            store: "Dobrovsky Books",
+            store: "Empik",
             title: "10% off all books and assortments",
             code: "ISIC-BOOK-10",
             validUntil: "28. 2. 2027",
@@ -41,9 +41,9 @@ enum VoucherData {
             active: true
         ),
         Voucher(
-            store: "Cinemax",
-            title: "Weekday movie ticket for 130 CZK",
-            code: "ISIC-CINE-130",
+            store: "Multikino",
+            title: "Weekday movie ticket for 25 PLN",
+            code: "ISIC-CINE-25",
             validUntil: "30. 9. 2026",
             symbol: "film.fill",
             colors: [Color(red: 0.55, green: 0.20, blue: 0.45), Color(red: 0.35, green: 0.10, blue: 0.30)],

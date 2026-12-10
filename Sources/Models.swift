@@ -24,15 +24,15 @@ enum SampleData {
 
     static let offers: [Offer] = [
         Offer(
-            title: "Dobrovsky Books",
+            title: "Empik",
             subtitle: "10% Off all books and other assortments",
             discountCount: 3,
             categories: ["Books", "Magazines"],
             symbol: "books.vertical.fill",
             colors: [Color(red: 0.35, green: 0.32, blue: 0.62), Color(red: 0.22, green: 0.19, blue: 0.45)],
             limited: false,
-            place: "OC Billa labut'",
-            address: "Na Poříčí 1068/23, Prague, Czechia"
+            place: "Empik Złote Tarasy",
+            address: "Wiślana 8, Warsaw, Poland"
         ),
         Offer(
             title: "Emirates",
@@ -47,14 +47,14 @@ enum SampleData {
         ),
         Offer(
             title: "McDonald's",
-            subtitle: "2x Cheeseburger and a small drink for 65 CZK",
+            subtitle: "2x Cheeseburger and a small drink for 15 PLN",
             discountCount: 5,
             categories: ["Fast-food", "Snackbar"],
             symbol: "takeoutbag.and.cup.and.straw.fill",
             colors: [Color(red: 0.86, green: 0.30, blue: 0.13), Color(red: 0.62, green: 0.16, blue: 0.08)],
             limited: true,
-            place: "McDonald's Wenceslas Square",
-            address: "Václavské náměstí 370/35, Prague, Czechia"
+            place: "McDonald's Old Town",
+            address: "Stawki 9, Warsaw, Poland"
         ),
         Offer(
             title: "Hotels.com",
@@ -68,15 +68,15 @@ enum SampleData {
             address: "Available worldwide"
         ),
         Offer(
-            title: "Cinemax",
-            subtitle: "Weekday movie tickets for 130 CZK",
+            title: "Multikino",
+            subtitle: "Weekday movie tickets for 25 PLN",
             discountCount: 2,
             categories: ["Cinema", "Movies"],
             symbol: "film.fill",
             colors: [Color(red: 0.55, green: 0.20, blue: 0.45), Color(red: 0.35, green: 0.10, blue: 0.30)],
             limited: false,
-            place: "Cinemax Karlín",
-            address: "Táborská 2, Prague 7, Czechia"
+            place: "Multikino Kaskada",
+            address: "Mokotowska 57, Warsaw, Poland"
         ),
         Offer(
             title: "Spotify",

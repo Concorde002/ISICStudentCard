@@ -49,10 +49,10 @@ struct ProfileView: View {
                 .overlay(Circle().stroke(IsicTheme.teal, lineWidth: 2))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("John Smith")
+                Text("Stanisław Tomaszewski")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(IsicTheme.textPrimary)
-                Text("john.smith@gmail.com")
+                Text("stanislaw.tomaszewski@gmail.com")
                     .font(.system(size: 13))
                     .foregroundStyle(IsicTheme.textSecondary)
             }
@@ -72,7 +72,7 @@ struct ProfileView: View {
 
     private var identitySection: some View {
         ProfileSectionCard {
-            ProfileRow(icon: "globe.europe.africa.fill", title: "Country", value: "Czech Republic")
+            ProfileRow(icon: "globe.europe.africa.fill", title: "Country", value: "Poland")
             Divider().padding(.leading, 62)
             ProfileRow(icon: "character.book.closed.fill", title: "Language", value: "English")
         }
